@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULIS CollabFlow — Right Skills. Right Team. Right on Campus.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ulisNavy: '#1B365D',
+            ulisNavyDark: '#122542',
+            ulisTeal: '#0D7377',
+            ulisTealLight: '#E6F4F4',
+            ulisSlate: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-active {
+      color: #1B365D;
+      border-bottom: 2px solid #0D7377;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ulisTeal selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('projects')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ulisNavy to-ulisTeal flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            UC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight text-ulisNavy">ULIS CollabFlow</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-ulisTealLight text-ulisTeal border border-teal-200">
+                MVP Demo
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Right Skills. Right Team. Right on Campus.</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 h-full">
+          <button onclick="switchTab('projects')" id="nav-projects" class="nav-btn tab-active px-3 h-full flex items-center gap-2 text-sm text-slate-600 hover:text-ulisNavy transition">
+            <span>Khám phá Dự án</span>
+            <span id="badge-project-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-semibold">6</span>
+          </button>
+          <button onclick="switchTab('profiles')" id="nav-profiles" class="nav-btn px-3 h-full flex items-center gap-2 text-sm text-slate-600 hover:text-ulisNavy transition">
+            <span>Hồ sơ Kỹ năng</span>
+            <span id="badge-profile-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-semibold">6</span>
+          </button>
+          <button onclick="switchTab('workspace')" id="nav-workspace" class="nav-btn px-3 h-full flex items-center gap-2 text-sm text-slate-600 hover:text-ulisNavy transition">
+            <span>Quản lý Hợp tác</span>
+            <span id="badge-workspace-count" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">3</span>
+          </button>
+        </nav>
+
+        <!-- Right Actions: Create Button + ULIS Student Verification Status -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openCreateModal('project')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ulisTeal hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Đăng tin / Hồ sơ</span>
+          </button>
+
+          <!-- User Verification Pill -->
+          <div id="user-status-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom-ish Sub-Nav -->
+    <div class="flex md:hidden border-t border-slate-100 bg-white px-2 overflow-x-auto">
+      <button onclick="switchTab('projects')" id="m-nav-projects" class="flex-1 py-2.5 text-xs font-semibold text-ulisNavy border-b-2 border-ulisTeal whitespace-nowrap">
+        Dự án & Team (<span id="m-badge-project-count">6</span>)
+      </button>
+      <button onclick="switchTab('profiles')" id="m-nav-profiles" class="flex-1 py-2.5 text-xs font-medium text-slate-500 whitespace-nowrap">
+        Hồ sơ Kỹ năng (<span id="m-badge-profile-count">6</span>)
+      </button>
+      <button onclick="switchTab('workspace')" id="m-nav-workspace" class="flex-1 py-2.5 text-xs font-medium text-slate-500 whitespace-nowrap">
+        Workspace (<span id="m-badge-workspace-count">3</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VERIFICATION BANNER (IF NOT VERIFIED) ==================== -->
+  <div id="unverified-banner" class="hidden bg-amber-50 border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <span>Bạn đang xem ở chế độ khách. Xác thực email sinh viên <strong>@vnu.edu.vn</strong> để đăng tin và gửi lời mời hợp tác.</span>
+      </div>
+      <button onclick="openAuthModal()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition shrink-0">
+        Xác thực sinh viên ULIS ngay
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SUMMARY COMPACT BAR ==================== -->
+  <section class="bg-gradient-to-r from-ulisNavy via-[#214270] to-ulisTeal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Nền tảng Skill-to-Project Matching nội bộ Trường ĐH Ngoại ngữ – ĐHQGHN</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+            Ghép đúng kỹ năng, lập team liên khoa nhanh gọn ngay tại ULIS
+          </h1>
+          <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Kết nối sinh viên các khoa để hoàn thiện bài tập lớn, dự án môn học, sản phẩm truyền thông và đội thi học thuật với hồ sơ kỹ năng minh bạch.
+          </p>
+        </div>
+
+        <!-- Quick Stats Cards -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3 text-center">
+            <div id="stat-projects" class="text-lg sm:text-2xl font-extrabold">6</div>
+            <div class="text-[11px] text-slate-200">Dự án đang tuyển</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3 text-center">
+            <div id="stat-profiles" class="text-lg sm:text-2xl font-extrabold">6</div>
+            <div class="text-[11px] text-slate-200">Sinh viên sẵn sàng</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3 text-center">
+            <div class="text-lg sm:text-2xl font-extrabold">5</div>
+            <div class="text-[11px] text-slate-200">Nhóm kỹ năng chuẩn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: KHÁM PHÁ DỰ ÁN & TUYỂN TEAM                          -->
+    <!-- ============================================================ -->
+    <div id="view-projects" class="space-y-6">
+      <!-- Smart Search & Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <!-- Search input -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="project-search"
+              oninput="renderProjects()"
+              placeholder="Tìm theo tên dự án, môn học (VD: Tư duy sáng tạo, Tâm lý học, slide, video...)"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal focus:border-transparent"
+            />
+          </div>
+
+          <!-- Filter: Faculty -->
+          <select id="project-filter-faculty" onchange="renderProjects()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+            <option value="ALL">Tất cả các Khoa</option>
+            <option value="Ngôn ngữ Anh">Khoa Ngôn ngữ Anh</option>
+            <option value="Sư phạm Tiếng Anh">Khoa Sư phạm Tiếng Anh</option>
+            <option value="Ngôn ngữ Nhật">Khoa Ngôn ngữ Nhật</option>
+            <option value="Ngôn ngữ Hàn">Khoa Ngôn ngữ Hàn</option>
+            <option value="Ngôn ngữ Trung">Khoa Ngôn ngữ Trung</option>
+            <option value="Kinh tế - Tài chính">Khoa Kinh tế - Tài chính</option>
+          </select>
+
+          <!-- Filter: Work Mode -->
+          <select id="project-filter-mode" onchange="renderProjects()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+            <option value="ALL">Hình thức làm việc</option>
+            <option value="Online">Online linh hoạt</option>
+            <option value="Offline tại Cầu Giấy">Offline tại Cầu Giấy / ULIS</option>
+            <option value="Kết hợp">Kết hợp Online & Offline</option>
+          </select>
+
+          <!-- Filter: Urgency -->
+          <select id="project-filter-urgency" onchange="renderProjects()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+            <option value="ALL">Tất cả thời hạn</option>
+            <option value="Gấp">Tuyển gấp (Ngắn hạn)</option>
+            <option value="Dài hạn">Dài hạn theo học kỳ</option>
+          </select>
+        </div>
+
+        <!-- 5 Standardized Skill Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">Nhóm kỹ năng:</span>
+          <button onclick="setProjectSkillFilter('ALL')" data-skill="ALL" class="skill-pill-project active px-3 py-1.5 rounded-full text-xs font-semibold bg-ulisNavy text-white transition shrink-0">
+            Tất cả (5 nhóm)
+          </button>
+          <button onclick="setProjectSkillFilter('Ý tưởng, Nghiên cứu & Biên tập')" data-skill="Ý tưởng, Nghiên cứu & Biên tập" class="skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">
+            1. Ý tưởng, Nghiên cứu & Biên tập
+          </button>
+          <button onclick="setProjectSkillFilter('Thiết kế đồ họa, Slide & Ấn phẩm')" data-skill="Thiết kế đồ họa, Slide & Ấn phẩm" class="skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">
+            2. Thiết kế đồ họa, Slide & Ấn phẩm
+          </button>
+          <button onclick="setProjectSkillFilter('Quay phim, Dựng video & Âm thanh')" data-skill="Quay phim, Dựng video & Âm thanh" class="skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">
+            3. Quay phim, Dựng video & Âm thanh
+          </button>
+          <button onclick="setProjectSkillFilter('Công nghệ, Web mẫu & Dữ liệu')" data-skill="Công nghệ, Web mẫu & Dữ liệu" class="skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">
+            4. Công nghệ, Web mẫu & Dữ liệu
+          </button>
+          <button onclick="setProjectSkillFilter('Thuyết trình, Ngoại ngữ & Điều phối')" data-skill="Thuyết trình, Ngoại ngữ & Điều phối" class="skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">
+            5. Thuyết trình, Ngoại ngữ & Điều phối
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Summary & Reset -->
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-slate-600">
+          Hiển thị <span id="projects-visible-count" class="font-bold text-ulisNavy">6</span> dự án đang tìm cộng sự tại ULIS
+        </p>
+        <button onclick="resetProjectFilters()" class="text-xs font-semibold text-ulisTeal hover:underline">
+          Đặt lại bộ lọc
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: HỒ SƠ KỸ NĂNG SINH VIÊN (SKILL PROFILE & PORTFOLIO)   -->
+    <!-- ============================================================ -->
+    <div id="view-profiles" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-ulisNavy">Danh bạ Sinh viên Sẵn sàng Hợp tác</h2>
+            <p class="text-xs text-slate-500">Hồ sơ đã xác thực email @vnu.edu.vn kèm minh chứng năng lực và quỹ thời gian rảnh hằng tuần.</p>
+          </div>
+          <button onclick="openCreateModal('profile')" class="self-start md:self-auto px-4 py-2 rounded-xl bg-ulisNavy hover:bg-ulisNavyDark text-white text-xs font-semibold transition">
+            + Cập nhật / Đăng hồ sơ kỹ năng của bạn
+          </button>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="profile-search"
+              oninput="renderProfiles()"
+              placeholder="Tìm sinh viên theo tên, công cụ (Canva, CapCut, Figma, Excel, MC...)"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal"
+            />
+          </div>
+
+          <select id="profile-filter-skill" onchange="renderProfiles()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+            <option value="ALL">Tất cả 5 nhóm kỹ năng</option>
+            <option value="Ý tưởng, Nghiên cứu & Biên tập">1. Ý tưởng, Nghiên cứu & Biên tập</option>
+            <option value="Thiết kế đồ họa, Slide & Ấn phẩm">2. Thiết kế đồ họa, Slide & Ấn phẩm</option>
+            <option value="Quay phim, Dựng video & Âm thanh">3. Quay phim, Dựng video & Âm thanh</option>
+            <option value="Công nghệ, Web mẫu & Dữ liệu">4. Công nghệ, Web mẫu & Dữ liệu</option>
+            <option value="Thuyết trình, Ngoại ngữ & Điều phối">5. Thuyết trình, Ngoại ngữ & Điều phối</option>
+          </select>
+
+          <select id="profile-filter-faculty" onchange="renderProfiles()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+            <option value="ALL">Tất cả các Khoa</option>
+            <option value="Ngôn ngữ Anh">Khoa Ngôn ngữ Anh</option>
+            <option value="Sư phạm Tiếng Anh">Khoa Sư phạm Tiếng Anh</option>
+            <option value="Ngôn ngữ Nhật">Khoa Ngôn ngữ Nhật</option>
+            <option value="Ngôn ngữ Hàn">Khoa Ngôn ngữ Hàn</option>
+            <option value="Ngôn ngữ Trung">Khoa Ngôn ngữ Trung</option>
+            <option value="Kinh tế - Tài chính">Khoa Kinh tế - Tài chính</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: QUẢN LÝ HỢP TÁC (COLLAB REQUEST & WORKSPACE)         -->
+    <!-- ============================================================ -->
+    <div id="view-workspace" class="hidden space-y-6">
+      <!-- Top Workspace Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ulisTealLight text-ulisTeal mb-1.5">
+            Tính năng #5: Collab Request & Workspace
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-ulisNavy">Không gian Quản lý Yêu cầu & Đội nhóm</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Theo dõi lời mời nhận được, yêu cầu đã gửi và danh sách thành viên đã chốt hợp tác minh bạch.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-500">Chờ duyệt:</span>
+            <strong id="ws-pending-stat" class="text-amber-700 ml-1">2</strong>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-emerald-700">Đã chốt team:</span>
+            <strong id="ws-accepted-stat" class="text-emerald-800 ml-1">1</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Column 1: Incoming Requests (Chủ dự án duyệt) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-ulisNavy text-sm sm:text-base">Yêu cầu tham gia nhận được</h3>
+            <span id="incoming-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">2</span>
+          </div>
+          <p class="text-xs text-slate-500">Các sinh viên ULIS ứng tuyển vào dự án của bạn. Hãy xem minh chứng kỹ năng và phản hồi:</p>
+          <div id="incoming-requests-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Column 2: Sent Requests / Invites -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-ulisNavy text-sm sm:text-base">Yêu cầu & Lời mời bạn đã gửi</h3>
+            <span id="sent-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">1</span>
+          </div>
+          <p class="text-xs text-slate-500">Các dự án bạn đã xin gia nhập hoặc sinh viên bạn đã gửi lời mời:</p>
+          <div id="sent-requests-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Column 3: Active Collaborations & Team Charter -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-bold text-ulisNavy text-sm sm:text-base">Nhóm đã chốt hợp tác</h3>
+            <span id="active-team-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">1</span>
+          </div>
+          <p class="text-xs text-slate-500">Các thành viên đã xác nhận ghép nhóm kèm cam kết vai trò & bản quyền ý tưởng:</p>
+          <div id="active-teams-list" class="space-y-3"></div>
+
+          <!-- Community Safety Rule Box (from Project Plan Section 6.2) -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+            <div class="font-bold text-ulisNavy flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-ulisTeal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <span>Quy tắc Cam kết Liên khoa ULIS</span>
+            </div>
+            <p>• Minh bạch vai trò, khối lượng công việc và deadline trước khi chốt team.</p>
+            <p>• Tôn trọng quyền tác giả sản phẩm mẫu và đóng góp của từng thành viên.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-ulisNavy">ULIS CollabFlow</span>
+        <span>•</span>
+        <span>Dự án cuối kỳ học phần Tư duy Sáng tạo & Khởi nghiệp (ULIS – VNU)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openAuthModal()" class="hover:text-ulisTeal font-medium">Xác thực @vnu.edu.vn</button>
+        <button onclick="resetDemoData()" class="hover:text-rose-600 font-medium">Khôi phục dữ liệu mẫu ban đầu</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: ULIS STUDENT VERIFICATION (@vnu.edu.vn)                        -->
+  <!-- ====================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-5 relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ulisTealLight text-ulisTeal">
+          Tính năng #1: ULIS Student Verification
+        </span>
+        <h3 class="text-xl font-extrabold text-ulisNavy">Xác thực Sinh viên ULIS</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Chỉ sinh viên có email nội bộ Đại học Quốc gia Hà Nội (<strong>@vnu.edu.vn</strong>) mới được đăng tin và kết nối để bảo đảm môi trường học thuật tin cậy.
+        </p>
+      </div>
+
+      <!-- 1-Click Quick Demo Button for Lecturers / Evaluators -->
+      <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 space-y-2">
+        <p class="text-xs font-semibold text-teal-900">Dành cho Giảng viên / Hội đồng chấm thi:</p>
+        <button onclick="quickDemoLogin()" class="w-full py-2.5 px-4 rounded-xl bg-ulisTeal hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Đăng nhập nhanh demo: Sinh viên ULIS</span>
+        </button>
+      </div>
+
+      <div class="relative flex py-1 items-center">
+        <div class="flex-grow border-t border-slate-200"></div>
+        <span class="flex-shrink mx-3 text-[11px] text-slate-400 uppercase font-semibold">Hoặc nhập thông tin sinh viên</span>
+        <div class="flex-grow border-t border-slate-200"></div>
+      </div>
+
+      <form onsubmit="handleCustomLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên sinh viên</label>
+          <input type="text" id="auth-name" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Khoa đào tạo</label>
+            <select id="auth-faculty" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+              <option value="Ngôn ngữ Anh">Ngôn ngữ Anh</option>
+              <option value="Sư phạm Tiếng Anh">Sư phạm Tiếng Anh</option>
+              <option value="Ngôn ngữ Nhật">Ngôn ngữ Nhật</option>
+              <option value="Ngôn ngữ Hàn">Ngôn ngữ Hàn</option>
+              <option value="Ngôn ngữ Trung">Ngôn ngữ Trung</option>
+              <option value="Kinh tế - Tài chính">Kinh tế - Tài chính</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Khóa</label>
+            <select id="auth-cohort" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ulisTeal">
+              <option value="QH.2023">QH.2023 (Năm 3)</option>
+              <option value="QH.2024">QH.2024 (Năm 2)</option>
+              <option value="QH.2025">QH.2025 (Năm 1)</option>
+              <option value="QH.2022">QH.2022 (Năm 4)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email sinh viên ULIS (@vnu.edu.vn)</label>
+          <input type="email" id="auth-email" required placeholder="2304xxxx@vnu.edu.vn" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal" />
+          <p id="auth-error" class="hidden text-xs text-rose-600 mt-1 font-medium">Vui lòng sử dụng email hợp lệ có đuôi @vnu.edu.vn.</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-ulisNavy hover:bg-ulisNavyDark text-white text-sm font-semibold transition">
+          Xác nhận & Kích hoạt tài khoản
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: APPLY TO PROJECT (ỨNG TUYỂN / GỬI YÊU CẦU THAM GIA)            -->
+  <!-- ====================================================================== -->
+  <div id="apply-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 relative">
+      <button onclick="closeModal('apply-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ulisTealLight text-ulisTeal mb-1">
+          Gửi yêu cầu tham gia dự án
+        </span>
+        <h3 id="apply-project-title" class="text-lg font-extrabold text-ulisNavy">Tên dự án</h3>
+        <p id="apply-project-owner" class="text-xs text-slate-500 mt-0.5">Trưởng nhóm • Khoa</p>
+      </div>
+
+      <form onsubmit="submitApplication(event)" class="space-y-3.5">
+        <input type="hidden" id="apply-project-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Vai trò / Kỹ năng bạn đảm nhận</label>
+          <select id="apply-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ulisTeal"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Link sản phẩm mẫu / Portfolio (tùy chọn)</label>
+          <input type="text" id="apply-portfolio" placeholder="VD: canva.com/design/... hoặc drive.google.com/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Lời nhắn giới thiệu ngắn & Quỹ thời gian cam kết</label>
+          <textarea id="apply-message" rows="3" required placeholder="VD: Chào bạn, mình học K.Ngôn ngữ Nhật, có kinh nghiệm làm slide pitch deck trên Canva và có thể dành 4–5 tiếng/tuần cho nhóm..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('apply-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Hủy
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ulisTeal hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            Gửi yêu cầu hợp tác
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 3: INVITE STUDENT FROM SKILL PROFILE (MỜI VÀO DỰ ÁN)              -->
+  <!-- ====================================================================== -->
+  <div id="invite-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 relative">
+      <button onclick="closeModal('invite-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-ulisNavy mb-1">
+          Mời cộng sự liên khoa
+        </span>
+        <h3 id="invite-student-name" class="text-lg font-extrabold text-ulisNavy">Mời sinh viên</h3>
+        <p id="invite-student-meta" class="text-xs text-slate-500 mt-0.5">Khoa • Kỹ năng thế mạnh</p>
+      </div>
+
+      <form onsubmit="submitInvite(event)" class="space-y-3.5">
+        <input type="hidden" id="invite-profile-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Chọn dự án của bạn muốn mời tham gia</label>
+          <select id="invite-project-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ulisTeal"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Lời mời & Vai trò đề xuất</label>
+          <textarea id="invite-message" rows="3" required placeholder="VD: Nhóm mình đang làm đồ án cuối kỳ môn Tư duy sáng tạo & khởi nghiệp, rất ấn tượng với portfolio của bạn nên muốn mời bạn phụ trách phần thiết kế..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('invite-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Đóng
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ulisNavy hover:bg-ulisNavyDark text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            Gửi lời mời ngay
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 4: CREATE PROJECT LISTING OR SKILL PROFILE                        -->
+  <!-- ====================================================================== -->
+  <div id="create-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-slate-200 space-y-4 relative">
+      <button onclick="closeModal('create-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Switch between Create Project vs Update Skill Profile -->
+      <div class="flex p-1 rounded-xl bg-slate-100 w-fit">
+        <button type="button" id="switch-create-project" onclick="toggleCreateMode('project')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ulisNavy shadow-sm transition">
+          Đăng tin tìm đồng đội
+        </button>
+        <button type="button" id="switch-create-profile" onclick="toggleCreateMode('profile')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">
+          Đăng hồ sơ kỹ năng
+        </button>
+      </div>
+
+      <!-- FORM A: CREATE PROJECT LISTING -->
+      <form id="form-create-project" onsubmit="handleCreateProject(event)" class="space-y-3.5">
+        <div>
+          <h3 class="text-lg font-extrabold text-ulisNavy">Đăng tin Tìm Cộng sự Dự án</h3>
+          <p class="text-xs text-slate-500">Chuẩn hóa thông tin vai trò còn thiếu để thu hút sinh viên đúng kỹ năng từ các khoa.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tên dự án / Học phần / Cuộc thi *</label>
+          <input type="text" id="new-proj-title" required placeholder="VD: Dự án cuối kỳ Tư duy Sáng tạo & Khởi nghiệp — App học từ vựng" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ulisTeal" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Loại dự án *</label>
+            <select id="new-proj-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Bài tập lớn / Đồ án môn học">Bài tập lớn / Đồ án môn học</option>
+              <option value="Cuộc thi Học thuật / Khởi nghiệp">Cuộc thi Học thuật / Khởi nghiệp</option>
+              <option value="Sản phẩm Truyền thông / Video">Sản phẩm Truyền thông / Video</option>
+              <option value="Nghiên cứu Khoa học Sinh viên">Nghiên cứu Khoa học Sinh viên</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nhóm kỹ năng đang thiếu nhất *</label>
+            <select id="new-proj-skill-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Thiết kế đồ họa, Slide & Ấn phẩm">2. Thiết kế đồ họa, Slide & Ấn phẩm</option>
+              <option value="Công nghệ, Web mẫu & Dữ liệu">4. Công nghệ, Web mẫu & Dữ liệu</option>
+              <option value="Quay phim, Dựng video & Âm thanh">3. Quay phim, Dựng video & Âm thanh</option>
+              <option value="Ý tưởng, Nghiên cứu & Biên tập">1. Ý tưởng, Nghiên cứu & Biên tập</option>
+              <option value="Thuyết trình, Ngoại ngữ & Điều phối">5. Thuyết trình, Ngoại ngữ & Điều phối</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Vai trò tuyển (cách nhau dấu phẩy) *</label>
+            <input type="text" id="new-proj-roles" required placeholder="VD: Designer Slide, Dựng Demo Web" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Hình thức làm việc</label>
+            <select id="new-proj-mode" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Kết hợp">Kết hợp Online & Offline</option>
+              <option value="Online">Online linh hoạt</option>
+              <option value="Offline tại Cầu Giấy">Offline tại Cầu Giấy / ULIS</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mức độ thời hạn</label>
+            <select id="new-proj-urgency" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Gấp">Tuyển gấp (Ngắn hạn)</option>
+              <option value="Dài hạn">Dài hạn theo học kỳ</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mô tả mục tiêu dự án & Yêu cầu cụ thể *</label>
+          <textarea id="new-proj-desc" rows="3" required placeholder="Nêu rõ tiến độ hiện tại của nhóm, khối lượng công việc dự kiến và quyền lợi ghi nhận..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('create-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ulisTeal hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm">
+            Đăng tin lên ULIS CollabFlow
+          </button>
+        </div>
+      </form>
+
+      <!-- FORM B: CREATE / UPDATE SKILL PROFILE -->
+      <form id="form-create-profile" onsubmit="handleCreateProfile(event)" class="hidden space-y-3.5">
+        <div>
+          <h3 class="text-lg font-extrabold text-ulisNavy">Đăng Hồ sơ Kỹ năng Cá nhân</h3>
+          <p class="text-xs text-slate-500">Giúp các trưởng nhóm tại ULIS tìm thấy bạn dựa trên năng lực thực tế và quỹ thời gian rảnh.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nhóm kỹ năng thế mạnh chính *</label>
+            <select id="new-prof-skill-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Thiết kế đồ họa, Slide & Ấn phẩm">2. Thiết kế đồ họa, Slide & Ấn phẩm</option>
+              <option value="Ý tưởng, Nghiên cứu & Biên tập">1. Ý tưởng, Nghiên cứu & Biên tập</option>
+              <option value="Quay phim, Dựng video & Âm thanh">3. Quay phim, Dựng video & Âm thanh</option>
+              <option value="Công nghệ, Web mẫu & Dữ liệu">4. Công nghệ, Web mẫu & Dữ liệu</option>
+              <option value="Thuyết trình, Ngoại ngữ & Điều phối">5. Thuyết trình, Ngoại ngữ & Điều phối</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Quỹ thời gian rảnh / tuần *</label>
+            <input type="text" id="new-prof-hours" required placeholder="VD: 5 - 7 giờ/tuần" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kỹ năng & Công cụ cụ thể (cách nhau dấu phẩy) *</label>
+          <input type="text" id="new-prof-tags" required placeholder="VD: Canva Pro, Figma, Thuyết trình tiếng Anh, Tổng hợp khảo sát" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Minh chứng / Link sản phẩm mẫu</label>
+          <input type="text" id="new-prof-portfolio" placeholder="VD: Portfolio Slide & Poster Dự án Học kỳ 1 (Canva/Drive)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Giới thiệu bản thân & Mục tiêu tham gia dự án *</label>
+          <textarea id="new-prof-bio" rows="3" required placeholder="VD: Mình muốn tham gia các dự án liên khoa để rèn tư duy sản phẩm và làm đẹp portfolio..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('create-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ulisNavy hover:bg-ulisNavyDark text-white text-xs sm:text-sm font-semibold shadow-sm">
+            Lưu & Công khai Hồ sơ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ------------------------------------------------------------------
+    // 1. INITIAL MOCK DATA (ULIS REALISTIC STUDENT PROJECTS & PROFILES)
+    // ------------------------------------------------------------------
+    const DEFAULT_USER = {
+      verified: true,
+      name: 'Trần Thảo Nguyên',
+      email: '23041088@vnu.edu.vn',
+      faculty: 'Ngôn ngữ Anh',
+      cohort: 'QH.2023'
+    };
+
+    const INITIAL_PROJECTS = [
+      {
+        id: 'proj-1',
+        title: 'Dự án cuối kỳ Tư duy Sáng tạo & Khởi nghiệp: Nền tảng kết nối học tập ULIS',
+        type: 'Bài tập lớn / Đồ án môn học',
+        ownerName: 'Trần Thảo Nguyên',
+        ownerFaculty: 'Ngôn ngữ Anh',
+        ownerCohort: 'QH.2023',
+        skillCategory: 'Thiết kế đồ họa, Slide & Ấn phẩm',
+        rolesNeeded: ['Thiết kế Pitch Deck', 'Dựng Web Demo MVP'],
+        workMode: 'Kết hợp',
+        urgency: 'Gấp',
+        deadline: 'Còn 10 ngày',
+        teamSize: '4/6 thành viên',
+        description: 'Nhóm đã hoàn thiện khảo sát 75 sinh viên ULIS và khung Lean Canvas. Cần thêm 1 bạn mạnh thiết kế slide pitch deck tối giản và 1 bạn hỗ trợ hoàn thiện giao diện demo trình chiếu.'
+      },
+      {
+        id: 'proj-2',
+        title: 'Phim ngắn tuyên truyền Sức khỏe Tâm thần Sinh viên (Môn Tâm lý học)',
+        type: 'Sản phẩm Truyền thông / Video',
+        ownerName: 'Lê Hoàng Nam',
+        ownerFaculty: 'Ngôn ngữ Nhật',
+        ownerCohort: 'QH.2024',
+        skillCategory: 'Quay phim, Dựng video & Âm thanh',
+        rolesNeeded: ['Quay phim & Dựng CapCut/Premiere', 'Thu âm & Phụ đề song ngữ'],
+        workMode: 'Offline tại Cầu Giấy',
+        urgency: 'Gấp',
+        deadline: 'Còn 7 ngày',
+        teamSize: '3/5 thành viên',
+        description: 'Kịch bản dài 5 phút đã duyệt xong, quay trực tiếp tại khuôn viên ULIS và khu Cầu Giấy. Cần bạn biết căn góc quay, chỉnh màu nhẹ và ghép phụ đề Việt - Nhật.'
+      },
+      {
+        id: 'proj-3',
+        title: 'Đội thi ULIS Startup & Innovation Challenge — Giải pháp Du lịch Văn hóa',
+        type: 'Cuộc thi Học thuật / Khởi nghiệp',
+        ownerName: 'Phạm Khánh Linh',
+        ownerFaculty: 'Kinh tế - Tài chính',
+        ownerCohort: 'QH.2023',
+        skillCategory: 'Thuyết trình, Ngoại ngữ & Điều phối',
+        rolesNeeded: ['Pitching Tiếng Anh', 'Nghiên cứu thị trường'],
+        workMode: 'Kết hợp',
+        urgency: 'Dài hạn',
+        deadline: 'Vòng sơ loại tháng tới',
+        teamSize: '3/5 thành viên',
+        description: 'Nhóm đã có khung tài chính và mô hình doanh thu. Tìm thêm cộng sự khoa Ngôn ngữ Anh hoặc Sư phạm Tiếng Anh tự tin thuyết trình phản biện trước hội đồng.'
+      },
+      {
+        id: 'proj-4',
+        title: 'Khảo sát & Trực quan hóa dữ liệu thói quen dùng AI của sinh viên ngoại ngữ',
+        type: 'Nghiên cứu Khoa học Sinh viên',
+        ownerName: 'Đỗ Minh Quân',
+        ownerFaculty: 'Sư phạm Tiếng Anh',
+        ownerCohort: 'QH.2023',
+        skillCategory: 'Công nghệ, Web mẫu & Dữ liệu',
+        rolesNeeded: ['Xử lý số liệu Excel/SPSS', 'Thiết kế Infographic báo cáo'],
+        workMode: 'Online',
+        urgency: 'Dài hạn',
+        deadline: 'Còn 3 tuần',
+        teamSize: '2/4 thành viên',
+        description: 'Đã thu thập được 140 phiếu khảo sát từ 4 khoa. Cần 1 bạn thành thạo làm sạch dữ liệu, chạy thống kê mô tả và xuất biểu đồ trực quan.'
+      },
+      {
+        id: 'proj-5',
+        title: 'Chiến dịch truyền thông Ngày hội Văn hóa Hàn - Việt cấp Khoa',
+        type: 'Sản phẩm Truyền thông / Video',
+        ownerName: 'Nguyễn Thu Hà',
+        ownerFaculty: 'Ngôn ngữ Hàn',
+        ownerCohort: 'QH.2024',
+        skillCategory: 'Ý tưởng, Nghiên cứu & Biên tập',
+        rolesNeeded: ['Content Fanpage', 'Thiết kế Poster & Standee'],
+        workMode: 'Kết hợp',
+        urgency: 'Gấp',
+        deadline: 'Còn 5 ngày',
+        teamSize: '4/6 thành viên',
+        description: 'Cần bạn viết caption bắt trend sinh viên ULIS, lên tuyến bài đếm ngược sự kiện và phối hợp với team thiết kế ấn phẩm check-in.'
+      },
+      {
+        id: 'proj-6',
+        title: 'Xây dựng bộ Podcast luyện nghe tiếng Trung giao tiếp cho tân sinh viên',
+        type: 'Bài tập lớn / Đồ án môn học',
+        ownerName: 'Vũ Gia Bảo',
+        ownerFaculty: 'Ngôn ngữ Trung',
+        ownerCohort: 'QH.2023',
+        skillCategory: 'Quay phim, Dựng video & Âm thanh',
+        rolesNeeded: ['Biên tập Audio & Nhạc nền', 'Thiết kế Thumbnail'],
+        workMode: 'Online',
+        urgency: 'Dài hạn',
+        deadline: 'Còn 2 tuần',
+        teamSize: '3/4 thành viên',
+        description: 'Nhóm đã thu âm 4 tập hội thoại mẫu. Tìm bạn biết lọc tạp âm cơ bản và thiết kế ảnh bìa đồng bộ để đăng tải lên kênh học tập.'
+      }
+    ];
+
+    const INITIAL_PROFILES = [
+      {
+        id: 'prof-1',
+        name: 'Hoàng Mai Chi',
+        faculty: 'Sư phạm Tiếng Anh',
+        cohort: 'QH.2023',
+        email: '23040512@vnu.edu.vn',
+        skillCategory: 'Thiết kế đồ họa, Slide & Ấn phẩm',
+        skills: ['Figma UI', 'Canva Pro', 'Pitch Deck', 'Poster sự kiện'],
+        freeHours: '6 giờ/tuần',
+        completedProjects: 4,
+        portfolio: 'Bộ slide & mockup từng đạt giải Nhì cuộc thi ý tưởng sinh viên',
+        bio: 'Mình chuyên thiết kế giao diện mẫu và slide thuyết trình gọn gàng, trực quan. Rất thích hợp tác với các nhóm làm dự án khởi nghiệp hoặc NCKH.'
+      },
+      {
+        id: 'prof-2',
+        name: 'Bùi Đức Anh',
+        faculty: 'Kinh tế - Tài chính',
+        cohort: 'QH.2023',
+        email: '23041920@vnu.edu.vn',
+        skillCategory: 'Công nghệ, Web mẫu & Dữ liệu',
+        skills: ['HTML/Tailwind', 'Excel Dashboard', 'Phân tích khảo sát', 'Notion'],
+        freeHours: '5 giờ/tuần',
+        completedProjects: 5,
+        portfolio: '3 bản web demo MVP & dashboard phân tích dữ liệu khảo sát',
+        bio: 'Có thể hỗ trợ dựng nhanh trang web prototype để demo trước lớp và tổng hợp bảng biểu số liệu khảo sát chuẩn xác.'
+      },
+      {
+        id: 'prof-3',
+        name: 'Ngô Phương Thảo',
+        faculty: 'Ngôn ngữ Nhật',
+        cohort: 'QH.2024',
+        email: '24040318@vnu.edu.vn',
+        skillCategory: 'Quay phim, Dựng video & Âm thanh',
+        skills: ['CapCut PC', 'Premiere cơ bản', 'Quay Reels/TikTok', 'Sub đa ngữ'],
+        freeHours: '7 giờ/tuần',
+        completedProjects: 3,
+        portfolio: 'Kênh video review góc học tập ULIS & clip sự kiện CLB',
+        bio: 'Mình có sẵn chân máy, mic thu âm mini và kinh nghiệm dựng video ngắn nhịp độ nhanh cho các bài tập nhóm truyền thông.'
+      },
+      {
+        id: 'prof-4',
+        name: 'Đặng Quốc Bảo',
+        faculty: 'Ngôn ngữ Anh',
+        cohort: 'QH.2022',
+        email: '22040877@vnu.edu.vn',
+        skillCategory: 'Thuyết trình, Ngoại ngữ & Điều phối',
+        skills: ['IELTS 8.0', 'Public Speaking', 'Phản biện Q&A', 'Quản lý tiến độ'],
+        freeHours: '4 giờ/tuần',
+        completedProjects: 7,
+        portfolio: 'Quán quân cuộc thi Hùng biện Tiếng Anh cấp Trường',
+        bio: 'Sẵn sàng hỗ trợ luyện thuyết trình, biên tập lời thoại tiếng Anh chuẩn học thuật và điều phối timeline cho các nhóm liên khoa.'
+      },
+      {
+        id: 'prof-5',
+        name: 'Lý Thanh Trúc',
+        faculty: 'Ngôn ngữ Hàn',
+        cohort: 'QH.2024',
+        email: '24041105@vnu.edu.vn',
+        skillCategory: 'Ý tưởng, Nghiên cứu & Biên tập',
+        skills: ['Thiết kế bảng hỏi', 'Viết báo cáo Word', 'Brainstorming', 'Content'],
+        freeHours: '6 giờ/tuần',
+        completedProjects: 3,
+        portfolio: 'Báo cáo tổng hợp đề tài NCKH cấp Khoa năm 2025',
+        bio: 'Mình tỉ mỉ trong khâu tổng hợp nội dung, chuẩn hóa văn phong báo cáo và thiết kế câu hỏi khảo sát định lượng.'
+      },
+      {
+        id: 'prof-6',
+        name: 'Trịnh Minh Khôi',
+        faculty: 'Ngôn ngữ Trung',
+        cohort: 'QH.2023',
+        email: '23041455@vnu.edu.vn',
+        skillCategory: 'Thiết kế đồ họa, Slide & Ấn phẩm',
+        skills: ['Infographic', 'PowerPoint Animation', 'Biên tập ảnh', 'Visual Storytelling'],
+        freeHours: '5 giờ/tuần',
+        completedProjects: 4,
+        portfolio: 'Bộ ấn phẩm truyền thông chiến dịch Mùa hè xanh ULIS',
+        bio: 'Thích biến các bảng số liệu khô khan thành slide và infographic dễ hiểu trong 10 giây.'
+      }
+    ];
+
+    const INITIAL_REQUESTS = [
+      {
+        id: 'req-1',
+        direction: 'incoming', // incoming | sent
+        projectId: 'proj-1',
+        projectTitle: 'Dự án cuối kỳ Tư duy Sáng tạo & Khởi nghiệp: Nền tảng kết nối học tập ULIS',
+        personName: 'Hoàng Mai Chi',
+        personFaculty: 'Sư phạm Tiếng Anh (QH.2023)',
+        role: 'Thiết kế Pitch Deck',
+        portfolio: 'Bộ slide & mockup đạt giải Nhì ý tưởng sinh viên',
+        message: 'Chào nhóm, mình rất hứng thú với ý tưởng ULIS CollabFlow. Mình có thể đảm nhận phần thiết kế slide thuyết trình và đồng bộ màu nhận diện ULIS trong 6h/tuần.',
+        status: 'pending', // pending | accepted | rejected
+        timestamp: '2 giờ trước'
+      },
+      {
+        id: 'req-2',
+        direction: 'incoming',
+        projectId: 'proj-1',
+        projectTitle: 'Dự án cuối kỳ Tư duy Sáng tạo & Khởi nghiệp: Nền tảng kết nối học tập ULIS',
+        personName: 'Bùi Đức Anh',
+        personFaculty: 'Kinh tế - Tài chính (QH.2023)',
+        role: 'Dựng Web Demo MVP',
+        portfolio: '3 bản web demo MVP & dashboard khảo sát',
+        message: 'Mình có thể hỗ trợ nhóm code nhanh bản web prototype tương tác trực tiếp trên trình duyệt để cô giáo và các bạn test ngay tại buổi bảo vệ.',
+        status: 'pending',
+        timestamp: '45 phút trước'
+      },
+      {
+        id: 'req-3',
+        direction: 'sent',
+        projectId: 'proj-3',
+        projectTitle: 'Đội thi ULIS Startup & Innovation Challenge — Giải pháp Du lịch Văn hóa',
+        personName: 'Phạm Khánh Linh (Trưởng nhóm)',
+        personFaculty: 'Kinh tế - Tài chính (QH.2023)',
+        role: 'Pitching Tiếng Anh',
+        portfolio: 'Hồ sơ cá nhân @vnu.edu.vn',
+        message: 'Mình học K.Ngôn ngữ Anh, muốn tham gia phụ trách phần thuyết trình tiếng Anh và phản biện cùng team.',
+        status: 'accepted',
+        timestamp: 'Hôm qua'
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // 2. APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // ------------------------------------------------------------------
+    let state = {
+      currentTab: 'projects',
+      selectedProjectSkill: 'ALL',
+      user: JSON.parse(localStorage.getItem('ulis_cf_user')) || DEFAULT_USER,
+      projects: JSON.parse(localStorage.getItem('ulis_cf_projects')) || INITIAL_PROJECTS,
+      profiles: JSON.parse(localStorage.getItem('ulis_cf_profiles')) || INITIAL_PROFILES,
+      requests: JSON.parse(localStorage.getItem('ulis_cf_requests')) || INITIAL_REQUESTS
+    };
+
+    function saveState() {
+      localStorage.setItem('ulis_cf_user', JSON.stringify(state.user));
+      localStorage.setItem('ulis_cf_projects', JSON.stringify(state.projects));
+      localStorage.setItem('ulis_cf_profiles', JSON.stringify(state.profiles));
+      localStorage.setItem('ulis_cf_requests', JSON.stringify(state.requests));
+      updateCounters();
+    }
+
+    // ------------------------------------------------------------------
+    // 3. AUTHENTICATION / STUDENT VERIFICATION (@vnu.edu.vn)
+    // ------------------------------------------------------------------
+    function renderUserHeader() {
+      const container = document.getElementById('user-status-container');
+      const banner = document.getElementById('unverified-banner');
+
+      if (state.user && state.user.verified) {
+        banner.classList.add('hidden');
+        container.innerHTML = `
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="w-7 h-7 rounded-lg bg-ulisNavy text-white font-bold text-xs flex items-center justify-center">
+              ${state.user.name.split(' ').pop().charAt(0)}
+            </div>
+            <div class="hidden lg:block text-left leading-tight">
+              <div class="flex items-center gap-1">
+                <span class="text-xs font-bold text-slate-800">${escapeHtml(state.user.name)}</span>
+                <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">✓ ULIS</span>
+              </div>
+              <span class="text-[10px] text-slate-500">${escapeHtml(state.user.faculty)} • ${escapeHtml(state.user.cohort)}</span>
+            </div>
+            <button onclick="openAuthModal()" title="Đổi tài khoản demo" class="text-[11px] text-slate-400 hover:text-ulisNavy pl-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+            </button>
+          </div>
+        `;
+      } else {
+        banner.classList.remove('hidden');
+        container.innerHTML = `
+          <button onclick="openAuthModal()" class="px-3 py-2 rounded-xl border border-ulisNavy text-ulisNavy hover:bg-slate-50 text-xs font-bold transition">
+            Xác thực @vnu.edu.vn
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function quickDemoLogin() {
+      state.user = { ...DEFAULT_USER };
+      saveState();
+      renderUserHeader();
+      closeModal('auth-modal');
+      showToast('Đã xác thực tài khoản demo: Trần Thảo Nguyên (@vnu.edu.vn)', 'success');
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const faculty = document.getElementById('auth-faculty').value;
+      const cohort = document.getElementById('auth-cohort').value;
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+
+      if (!email.endsWith('@vnu.edu.vn')) {
+        document.getElementById('auth-error').classList.remove('hidden');
+        return;
+      }
+
+      state.user = { verified: true, name, faculty, cohort, email };
+      saveState();
+      renderUserHeader();
+      closeModal('auth-modal');
+      showToast(`Chào mừng ${name} (${faculty}) đã xác thực ULIS!`, 'success');
+    }
+
+    // ------------------------------------------------------------------
+    // 4. NAVIGATION & COUNTERS
+    // ------------------------------------------------------------------
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      ['projects', 'profiles', 'workspace'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        const mNavBtn = document.getElementById(`m-nav-${t}`);
+
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          if (navBtn) navBtn.classList.add('tab-active');
+          if (mNavBtn) {
+            mNavBtn.classList.add('font-semibold', 'text-ulisNavy', 'border-b-2', 'border-ulisTeal');
+            mNavBtn.classList.remove('font-medium', 'text-slate-500');
+          }
+        } else {
+          view.classList.add('hidden');
+          if (navBtn) navBtn.classList.remove('tab-active');
+          if (mNavBtn) {
+            mNavBtn.classList.remove('font-semibold', 'text-ulisNavy', 'border-b-2', 'border-ulisTeal');
+            mNavBtn.classList.add('font-medium', 'text-slate-500');
+          }
+        }
+      });
+
+      if (tabName === 'projects') renderProjects();
+      if (tabName === 'profiles') renderProfiles();
+      if (tabName === 'workspace') renderWorkspace();
+    }
+
+    function updateCounters() {
+      const pCount = state.projects.length;
+      const profCount = state.profiles.length;
+      const pendingCount = state.requests.filter(r => r.status === 'pending').length;
+
+      document.getElementById('badge-project-count').textContent = pCount;
+      document.getElementById('m-badge-project-count').textContent = pCount;
+      document.getElementById('stat-projects').textContent = pCount;
+
+      document.getElementById('badge-profile-count').textContent = profCount;
+      document.getElementById('m-badge-profile-count').textContent = profCount;
+      document.getElementById('stat-profiles').textContent = profCount;
+
+      document.getElementById('badge-workspace-count').textContent = state.requests.length;
+      document.getElementById('m-badge-workspace-count').textContent = state.requests.length;
+
+      const wsPendingEl = document.getElementById('ws-pending-stat');
+      const wsAcceptedEl = document.getElementById('ws-accepted-stat');
+      if (wsPendingEl) wsPendingEl.textContent = pendingCount;
+      if (wsAcceptedEl) wsAcceptedEl.textContent = state.requests.filter(r => r.status === 'accepted').length;
+    }
+
+    // ------------------------------------------------------------------
+    // 5. RENDER PROJECTS & SMART FILTERING
+    // ------------------------------------------------------------------
+    function setProjectSkillFilter(skillCat) {
+      state.selectedProjectSkill = skillCat;
+      document.querySelectorAll('.skill-pill-project').forEach(btn => {
+        if (btn.getAttribute('data-skill') === skillCat) {
+          btn.className = 'skill-pill-project active px-3 py-1.5 rounded-full text-xs font-semibold bg-ulisNavy text-white transition shrink-0';
+        } else {
+          btn.className = 'skill-pill-project px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0';
+        }
+      });
+      renderProjects();
+    }
+
+    function resetProjectFilters() {
+      document.getElementById('project-search').value = '';
+      document.getElementById('project-filter-faculty').value = 'ALL';
+      document.getElementById('project-filter-mode').value = 'ALL';
+      document.getElementById('project-filter-urgency').value = 'ALL';
+      setProjectSkillFilter('ALL');
+    }
+
+    function renderProjects() {
+      const query = document.getElementById('project-search').value.trim().toLowerCase();
+      const faculty = document.getElementById('project-filter-faculty').value;
+      const mode = document.getElementById('project-filter-mode').value;
+      const urgency = document.getElementById('project-filter-urgency').value;
+      const skillCat = state.selectedProjectSkill;
+
+      const filtered = state.projects.filter(p => {
+        const matchesQuery = !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.rolesNeeded.some(r => r.toLowerCase().includes(query)) ||
+          p.ownerName.toLowerCase().includes(query);
+        const matchesFaculty = faculty === 'ALL' || p.ownerFaculty === faculty;
+        const matchesMode = mode === 'ALL' || p.workMode === mode;
+        const matchesUrgency = urgency === 'ALL' || p.urgency === urgency;
+        const matchesSkill = skillCat === 'ALL' || p.skillCategory === skillCat;
+        return matchesQuery && matchesFaculty && matchesMode && matchesUrgency && matchesSkill;
+      });
+
+      document.getElementById('projects-visible-count').textContent = filtered.length;
+      const grid = document.getElementById('projects-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <p class="text-base font-bold text-ulisNavy">Không tìm thấy dự án khớp bộ lọc hiện tại</p>
+            <p class="text-xs text-slate-500">Thử thay đổi nhóm kỹ năng hoặc đăng tin mới để tìm đồng đội liên khoa ngay.</p>
+            <button onclick="resetProjectFilters()" class="px-4 py-2 rounded-xl bg-ulisTeal text-white text-xs font-semibold">Xem tất cả dự án</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const alreadyApplied = state.requests.some(r => r.direction === 'sent' && r.projectId === p.id);
+        const urgencyBadge = p.urgency === 'Gấp'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">🔥 Tuyển gấp • ${escapeHtml(p.deadline)}</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">📅 ${escapeHtml(p.deadline)}</span>`;
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-teal-300 transition flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- Top badges -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-blue-50 text-ulisNavy">
+                  ${escapeHtml(p.type)}
+                </span>
+                ${urgencyBadge}
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-bold text-base text-slate-900 leading-snug">
+                ${escapeHtml(p.title)}
+              </h3>
+
+              <!-- Owner & Verified Faculty -->
+              <div class="flex items-center gap-2 text-xs text-slate-600">
+                <span class="w-6 h-6 rounded-full bg-ulisNavy text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                  ${p.ownerName.split(' ').pop().charAt(0)}
+                </span>
+                <div class="truncate">
+                  <span class="font-semibold text-slate-800">${escapeHtml(p.ownerName)}</span>
+                  <span class="text-emerald-700 font-semibold ml-1" title="Đã xác thực @vnu.edu.vn">✓</span>
+                  <span class="text-slate-400 mx-1">•</span>
+                  <span>Khoa ${escapeHtml(p.ownerFaculty)}</span>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                ${escapeHtml(p.description)}
+              </p>
+
+              <!-- Standardized Skill Category & Roles Needed -->
+              <div class="pt-1 space-y-1.5">
+                <div class="text-[11px] font-semibold text-ulisTeal">
+                  Nhóm kỹ năng: ${escapeHtml(p.skillCategory)}
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.rolesNeeded.map(role => `
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ulisTealLight text-ulisTeal border border-teal-200">
+                      + ${escapeHtml(role)}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="text-[11px] text-slate-500 space-y-0.5">
+                <div>📍 <strong>${escapeHtml(p.workMode)}</strong></div>
+                <div>👥 Hiện có: ${escapeHtml(p.teamSize)}</div>
+              </div>
+
+              ${alreadyApplied ? `
+                <button onclick="switchTab('workspace')" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                  ✓ Đã gửi yêu cầu
+                </button>
+              ` : `
+                <button onclick="openApplyModal('${p.id}')" class="px-4 py-2 rounded-xl bg-ulisNavy hover:bg-ulisTeal text-white text-xs font-semibold shadow-sm transition">
+                  Ứng tuyển / Tham gia
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 6. RENDER STUDENT SKILL PROFILES
+    // ------------------------------------------------------------------
+    function renderProfiles() {
+      const query = document.getElementById('profile-search').value.trim().toLowerCase();
+      const skillCat = document.getElementById('profile-filter-skill').value;
+      const faculty = document.getElementById('profile-filter-faculty').value;
+
+      const filtered = state.profiles.filter(prof => {
+        const matchesQuery = !query ||
+          prof.name.toLowerCase().includes(query) ||
+          prof.bio.toLowerCase().includes(query) ||
+          prof.skills.some(s => s.toLowerCase().includes(query));
+        const matchesSkill = skillCat === 'ALL' || prof.skillCategory === skillCat;
+        const matchesFaculty = faculty === 'ALL' || prof.faculty === faculty;
+        return matchesQuery && matchesSkill && matchesFaculty;
+      });
+
+      const grid = document.getElementById('profiles-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-bold text-ulisNavy">Chưa có hồ sơ sinh viên phù hợp tiêu chí lọc</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prof => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-teal-300 transition flex flex-col justify-between">
+          <div class="space-y-3.5">
+            <!-- Profile Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ulisNavy to-ulisTeal text-white font-extrabold text-base flex items-center justify-center shrink-0">
+                  ${prof.name.split(' ').pop().charAt(0)}
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(prof.name)}</h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ✓ @vnu.edu.vn
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">Khoa ${escapeHtml(prof.faculty)} • ${escapeHtml(prof.cohort)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Category Badge -->
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-ulisNavy text-[11px] font-semibold">
+              ${escapeHtml(prof.skillCategory)}
+            </div>
+
+            <!-- Bio -->
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ${escapeHtml(prof.bio)}
+            </p>
+
+            <!-- Specific Tools / Skills -->
+            <div class="flex flex-wrap gap-1.5">
+              ${prof.skills.map(s => `
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-ulisTealLight text-ulisTeal">
+                  ${escapeHtml(s)}
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- Portfolio Proof -->
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
+              <span class="font-semibold text-slate-800">📎 Minh chứng năng lực:</span>
+              <span>${escapeHtml(prof.portfolio)}</span>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="text-[11px] text-slate-500">
+              <div>⏱ Rảnh: <strong class="text-slate-700">${escapeHtml(prof.freeHours)}</strong></div>
+              <div>🏆 Đã hoàn thành: <strong>${prof.completedProjects} dự án</strong></div>
+            </div>
+            <button onclick="openInviteModal('${prof.id}')" class="px-4 py-2 rounded-xl bg-ulisTeal hover:bg-teal-800 text-white text-xs font-semibold shadow-sm transition">
+              Mời vào dự án
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 7. RENDER WORKSPACE (INCOMING, SENT, ACCEPTED TEAMS)
+    // ------------------------------------------------------------------
+    function renderWorkspace() {
+      const incoming = state.requests.filter(r => r.direction === 'incoming');
+      const sent = state.requests.filter(r => r.direction === 'sent');
+      const accepted = state.requests.filter(r => r.status === 'accepted');
+
+      document.getElementById('incoming-count').textContent = incoming.length;
+      document.getElementById('sent-count').textContent = sent.length;
+      document.getElementById('active-team-count').textContent = accepted.length;
+      updateCounters();
+
+      // Column 1: Incoming Requests
+      const incomingEl = document.getElementById('incoming-requests-list');
+      incomingEl.innerHTML = incoming.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">Chưa có yêu cầu tham gia nào.</p>`
+        : incoming.map(req => `
+          <div class="p-3.5 rounded-xl border ${req.status === 'pending' ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200 bg-slate-50/50'} space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-xs sm:text-sm text-ulisNavy">${escapeHtml(req.personName)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(req.personFaculty)} • ${escapeHtml(req.timestamp)}</div>
+              </div>
+              ${renderStatusBadge(req.status)}
+            </div>
+
+            <div class="text-[11px] bg-white p-2 rounded-lg border border-slate-200/80 space-y-1">
+              <div class="text-slate-500">Dự án: <strong class="text-slate-800">${escapeHtml(req.projectTitle)}</strong></div>
+              <div class="text-ulisTeal font-semibold">Vai trò đề xuất: ${escapeHtml(req.role)}</div>
+              ${req.portfolio ? `<div class="text-slate-600">📎 ${escapeHtml(req.portfolio)}</div>` : ''}
+            </div>
+
+            <p class="text-xs text-slate-600 italic">"${escapeHtml(req.message)}"</p>
+
+            ${req.status === 'pending' ? `
+              <div class="flex items-center gap-2 pt-1">
+                <button onclick="respondRequest('${req.id}', 'accepted')" class="flex-1 py-1.5 px-3 rounded-lg bg-ulisTeal hover:bg-teal-800 text-white text-xs font-semibold transition">
+                  ✓ Chấp nhận ghép nhóm
+                </button>
+                <button onclick="respondRequest('${req.id}', 'rejected')" class="py-1.5 px-3 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+                  Từ chối
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+
+      // Column 2: Sent Requests
+      const sentEl = document.getElementById('sent-requests-list');
+      sentEl.innerHTML = sent.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">Bạn chưa gửi yêu cầu hoặc lời mời nào.</p>`
+        : sent.map(req => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(req.projectTitle)}</div>
+                <div class="text-[11px] text-slate-500">Đối tác: ${escapeHtml(req.personName)} • ${escapeHtml(req.timestamp)}</div>
+              </div>
+              ${renderStatusBadge(req.status)}
+            </div>
+            <div class="text-[11px] font-semibold text-ulisTeal">Vai trò: ${escapeHtml(req.role)}</div>
+            <p class="text-xs text-slate-600">"${escapeHtml(req.message)}"</p>
+          </div>
+        `).join('');
+
+      // Column 3: Active Collaborations
+      const activeEl = document.getElementById('active-teams-list');
+      activeEl.innerHTML = accepted.length === 0
+        ? `<p class="text-xs text-slate-400 py-4 text-center">Chưa có đội nhóm nào được chốt.</p>`
+        : accepted.map(req => `
+          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-900">🤝 ${escapeHtml(req.personName)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Đã chốt vai trò</span>
+            </div>
+            <div class="text-[11px] text-slate-700 font-medium">${escapeHtml(req.projectTitle)}</div>
+            <div class="text-[11px] text-ulisTeal font-semibold">Phụ trách: ${escapeHtml(req.role)}</div>
+          </div>
+        `).join('');
+    }
+
+    function renderStatusBadge(status) {
+      if (status === 'pending') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 shrink-0">Chờ phản hồi</span>`;
+      }
+      if (status === 'accepted') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Đã chấp nhận</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 shrink-0">Đã từ chối</span>`;
+    }
+
+    function respondRequest(reqId, newStatus) {
+      const req = state.requests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = newStatus;
+      saveState();
+      renderWorkspace();
+
+      if (newStatus === 'accepted') {
+        showToast(`Đã chấp nhận ${req.personName} vào dự án!`, 'success');
+      } else {
+        showToast(`Đã từ chối yêu cầu của ${req.personName}.`, 'info');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 8. INTERACTIVE MODALS: APPLY, INVITE, CREATE LISTING / PROFILE
+    // ------------------------------------------------------------------
+    function ensureVerified() {
+      if (!state.user || !state.user.verified) {
+        openAuthModal();
+        showToast('Vui lòng xác thực email @vnu.edu.vn để thao tác!', 'warning');
+        return false;
+      }
+      return true;
+    }
+
+    function openApplyModal(projectId) {
+      if (!ensureVerified()) return;
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById('apply-project-id').value = proj.id;
+      document.getElementById('apply-project-title').textContent = proj.title;
+      document.getElementById('apply-project-owner').textContent = `Trưởng nhóm: ${proj.ownerName} • Khoa ${proj.ownerFaculty}`;
+
+      const roleSelect = document.getElementById('apply-role');
+      roleSelect.innerHTML = proj.rolesNeeded.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('') +
+        `<option value="Hỗ trợ đa năng theo nhu cầu nhóm">Hỗ trợ đa năng theo nhu cầu nhóm</option>`;
+
+      document.getElementById('apply-portfolio').value = '';
+      document.getElementById('apply-message').value = '';
+      document.getElementById('apply-modal').classList.remove('hidden');
+    }
+
+    function submitApplication(e) {
+      e.preventDefault();
+      const projectId = document.getElementById('apply-project-id').value;
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const role = document.getElementById('apply-role').value;
+      const portfolio = document.getElementById('apply-portfolio').value.trim();
+      const message = document.getElementById('apply-message').value.trim();
+
+      state.requests.unshift({
+        id: 'req-' + Date.now(),
+        direction: 'sent',
+        projectId: proj.id,
+        projectTitle: proj.title,
+        personName: `${proj.ownerName} (Trưởng nhóm)`,
+        personFaculty: `${proj.ownerFaculty} (${proj.ownerCohort})`,
+        role,
+        portfolio,
+        message,
+        status: 'pending',
+        timestamp: 'Vừa xong'
+      });
+
+      saveState();
+      closeModal('apply-modal');
+      renderProjects();
+      showToast('Đã gửi yêu cầu tham gia! Theo dõi trong mục Quản lý Hợp tác.', 'success');
+    }
+
+    function openInviteModal(profileId) {
+      if (!ensureVerified()) return;
+      const prof = state.profiles.find(p => p.id === profileId);
+      if (!prof) return;
+
+      document.getElementById('invite-profile-id').value = prof.id;
+      document.getElementById('invite-student-name').textContent = `Mời ${prof.name} hợp tác`;
+      document.getElementById('invite-student-meta').textContent = `Khoa ${prof.faculty} (${prof.cohort}) • Thế mạnh: ${prof.skillCategory}`;
+
+      const select = document.getElementById('invite-project-select');
+      select.innerHTML = state.projects.slice(0, 4).map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join('');
+
+      document.getElementById('invite-message').value = '';
+      document.getElementById('invite-modal').classList.remove('hidden');
+    }
+
+    function submitInvite(e) {
+      e.preventDefault();
+      const profileId = document.getElementById('invite-profile-id').value;
+      const prof = state.profiles.find(p => p.id === profileId);
+      const projId = document.getElementById('invite-project-select').value;
+      const proj = state.projects.find(p => p.id === projId);
+      const message = document.getElementById('invite-message').value.trim();
+
+      if (!prof || !proj) return;
+
+      state.requests.unshift({
+        id: 'req-' + Date.now(),
+        direction: 'sent',
+        projectId: proj.id,
+        projectTitle: proj.title,
+        personName: `${prof.name} (Ứng viên được mời)`,
+        personFaculty: `${prof.faculty} (${prof.cohort})`,
+        role: prof.skillCategory,
+        portfolio: prof.portfolio,
+        message,
+        status: 'pending',
+        timestamp: 'Vừa xong'
+      });
+
+      saveState();
+      closeModal('invite-modal');
+      showToast(`Đã gửi lời mời hợp tác tới ${prof.name}!`, 'success');
+    }
+
+    function openCreateModal(mode = 'project') {
+      if (!ensureVerified()) return;
+      toggleCreateMode(mode);
+      document.getElementById('create-modal').classList.remove('hidden');
+    }
+
+    function toggleCreateMode(mode) {
+      const btnProj = document.getElementById('switch-create-project');
+      const btnProf = document.getElementById('switch-create-profile');
+      const formProj = document.getElementById('form-create-project');
+      const formProf = document.getElementById('form-create-profile');
+
+      if (mode === 'project') {
+        btnProj.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ulisNavy shadow-sm transition';
+        btnProf.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+        formProj.classList.remove('hidden');
+        formProf.classList.add('hidden');
+      } else {
+        btnProf.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ulisNavy shadow-sm transition';
+        btnProj.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+        formProf.classList.remove('hidden');
+        formProj.classList.add('hidden');
+      }
+    }
+
+    function handleCreateProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-proj-title').value.trim();
+      const type = document.getElementById('new-proj-type').value;
+      const skillCategory = document.getElementById('new-proj-skill-cat').value;
+      const rolesRaw = document.getElementById('new-proj-roles').value.trim();
+      const workMode = document.getElementById('new-proj-mode').value;
+      const urgency = document.getElementById('new-proj-urgency').value;
+      const description = document.getElementById('new-proj-desc').value.trim();
+
+      const rolesNeeded = rolesRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+      state.projects.unshift({
+        id: 'proj-' + Date.now(),
+        title,
+        type,
+        ownerName: state.user.name,
+        ownerFaculty: state.user.faculty,
+        ownerCohort: state.user.cohort,
+        skillCategory,
+        rolesNeeded: rolesNeeded.length ? rolesNeeded : ['Cộng sự hỗ trợ dự án'],
+        workMode,
+        urgency,
+        deadline: urgency === 'Gấp' ? 'Mới đăng • Tuyển gấp' : 'Theo tiến độ học kỳ',
+        teamSize: '1/5 thành viên',
+        description
+      });
+
+      saveState();
+      e.target.reset();
+      closeModal('create-modal');
+      switchTab('projects');
+      showToast('Đã đăng tin tìm cộng sự lên bảng tin ULIS CollabFlow!', 'success');
+    }
+
+    function handleCreateProfile(e) {
+      e.preventDefault();
+      const skillCategory = document.getElementById('new-prof-skill-cat').value;
+      const freeHours = document.getElementById('new-prof-hours').value.trim();
+      const tagsRaw = document.getElementById('new-prof-tags').value.trim();
+      const portfolio = document.getElementById('new-prof-portfolio').value.trim() || 'Sẵn sàng trao đổi minh chứng khi kết nối';
+      const bio = document.getElementById('new-prof-bio').value.trim();
+
+      const skills = tagsRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+      state.profiles.unshift({
+        id: 'prof-' + Date.now(),
+        name: state.user.name,
+        faculty: state.user.faculty,
+        cohort: state.user.cohort,
+        email: state.user.email,
+        skillCategory,
+        skills: skills.length ? skills : ['Hợp tác liên khoa'],
+        freeHours,
+        completedProjects: 1,
+        portfolio,
+        bio
+      });
+
+      saveState();
+      e.target.reset();
+      closeModal('create-modal');
+      switchTab('profiles');
+      showToast('Đã cập nhật hồ sơ kỹ năng của bạn vào danh bạ ULIS!', 'success');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('ulis_cf_user');
+      localStorage.removeItem('ulis_cf_projects');
+      localStorage.removeItem('ulis_cf_profiles');
+      localStorage.removeItem('ulis_cf_requests');
+      state.user = { ...DEFAULT_USER };
+      state.projects = [...INITIAL_PROJECTS];
+      state.profiles = [...INITIAL_PROFILES];
+      state.requests = [...INITIAL_REQUESTS];
+      saveState();
+      renderUserHeader();
+      renderProjects();
+      renderProfiles();
+      renderWorkspace();
+      showToast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!', 'info');
+    }
+
+    // ------------------------------------------------------------------
+    // 9. UTILITIES (TOAST & XSS ESCAPING)
+    // ------------------------------------------------------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-ulisNavy text-white border-teal-400',
+        warning: 'bg-amber-700 text-white border-amber-300',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition transform translate-y-0 ${colors[type] || colors.success}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ------------------------------------------------------------------
+    // 10. INITIALIZE APP ON LOAD
+    // ------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUserHeader();
+      updateCounters();
+      renderProjects();
+      renderProfiles();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>
